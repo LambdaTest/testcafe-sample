@@ -16,19 +16,7 @@ With TestMu AI (Formerly LambdaTest), you can run TestCafe end-to-end browser te
 
 ### Prerequisites
 
-- Node.js (LTS version recommended) and npm
-- TestCafe installed globally:
-
-```bash
-npm install -g testcafe
-```
-
-- TestMu AI (Formerly LambdaTest) npm plugin for TestCafe:
-
-```bash
-npm install testcafe-browser-provider-lambdatest
-```
-
+- Node.js 20 or newer, and npm (`npm install` below brings TestCafe and the TestMu AI plugin)
 - A TestMu AI (Formerly LambdaTest) account — sign up here
 
 ### Setup
@@ -56,34 +44,34 @@ export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
 
 **Windows:**
 ```bash
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
+set LT_USERNAME=YOUR_USERNAME
+set LT_ACCESS_KEY=YOUR_ACCESS_KEY
 ```
 
 ### Run tests
 
-Run a single test on a specific browser and OS:
+Run the test on Chrome (latest) on Windows 11:
 
 ```bash
-testcafe "lambdatest:Chrome@85.0:Windows 10" "test.js"
+npm run single
 ```
 
-Run parallel tests on the same configuration (use `-c N` for N parallel sessions):
+Run it on Chrome and Edge (latest) on Windows 11 at the same time:
 
 ```bash
-testcafe -c 2 "lambdatest:Chrome@102.0:Windows 10" "test.js"
+npm run parallel
 ```
 
-Run parallel tests on multiple configurations:
+Pick your own browser and OS (use `-c N` to split the tests over N parallel sessions):
 
 ```bash
-testcafe "lambdatest:Chrome@102.0:Windows 10","lambdatest:Firefox@102.0:Windows 8.1","lambdatest:Chrome@101.0:macOS Mojave" "test.js"
+npx testcafe -c 2 "lambdatest:Chrome@latest:Windows 11" "test.js"
 ```
 
 List all available browser configurations:
 
 ```bash
-testcafe -b lambdatest
+npx testcafe -b lambdatest
 ```
 
 ### Local testing with TestMu AI Tunnel
